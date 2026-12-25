@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { routes, ui, otherLang } from '../data/content.js';
+import * as legal from '../data/legal.js';
+
+const { lang, page } = Astro.props;
+const parts = text => text.split(/(\[[^\]]+\])/).filter(Boolean);
+---
+<Layout lang={lang} title={ui[lang][page]} altHref={routes[otherLang(lang)][page]}>
+  <article class="legal">
+    <h1>{ui[lang][page]}</h1>
+    {legal[page][lang].map(([heading, lines]) => (
+      <section>
+        <h2>{heading}</h2>
+        <div>
+          {lines.map(line => (
+            <p>{parts(line).map(part => (part.startsWith('[') ? <mark>{part}</mark> : part))}</p>
+          ))}
+        </div>
+      </section>
+    ))}
+  </article>
+</Layout>

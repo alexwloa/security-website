@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { routes, ui, services, personById, otherLang } from '../data/content.js';
+
+const { lang, id } = Astro.props;
+const other = otherLang(lang);
+const t = ui[lang];
+const index = services.findIndex(s => s.id === id);
+const s = services[index][lang];
+const next = services[(index + 1) % services.length][lang];
+const who = Object.entries(s.who).map(([pid, reason]) => ({ person: personById(pid), reason }));
+---
+<Layout lang={lang} title={s.name} altHref={`${routes[other].service}${services[index][other].slug}/`}>
+  <section class="page-head with-photo">
+    <div>
+      <h1>{s.name}</h1>
+      <p>{s.text}</p>
+    </div>
+    <img src={`/flight/still-${id}.webp`} alt="" />
+  </section>
+
+  <section class="detail">
+    <div class="who">
+      <h2>{t.who}</h2>
+      <ul>
+        {who.map(({ person, reason }) => (
+          <li>
+            <a href={`${routes[lang].team}#${person.id}`}>
+              <strong>{person.first} {person.last}</strong>
+              <span>{reason}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="includes">
+      <h2>{t.includes}</h2>
+      <ul>{s.includes.map(i => <li>{i}</li>)}</ul>
+      <a class="button solid" href={routes[lang].contact}>{t.contact}</a>
+    </div>
+  </section>
+
+  <a class="next" href={`${routes[lang].service}${next.slug}/`}>
+    <span>{t.next}</span>
+    <strong>{next.name}</strong>
+  </a>
+</Layout>

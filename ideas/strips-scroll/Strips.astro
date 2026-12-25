@@ -1,0 +1,11 @@
+---
+// One photo cut into four vertical strips, one per operative.
+const { name } = Astro.props;
+---
+<div class="strips" aria-hidden="true">
+  {[0, 1, 2, 3].map(i => (
+    <div class="strip" style={`--i:${i}`}>
+      <img src={`/images/${name}-2200.webp`} srcset={`/images/${name}-1000.webp 1000w, /images/${name}-2200.webp 2200w`} sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" />
+    </div>
+  ))}
+</div>

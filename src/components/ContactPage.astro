@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { routes, ui, people, personById, otherLang } from '../data/content.js';
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const f = t.form;
+// The flyer names Calum as the contact for the whole team.
+const lead = personById('calum');
+---
+<Layout lang={lang} title={t.contact} altHref={routes[otherLang(lang)].contact}>
+  <section class="page-head">
+    <h1>{t.contactTitle}</h1>
+    <p>{t.contactIntro}</p>
+  </section>
+  <section class="contact">
+    <form action="/contact.php" method="post" data-failed={f.failed}>
+      <input type="hidden" name="lang" value={lang} />
+      <p class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+      <fieldset class="wide">
+        <legend>{f.recipient}</legend>
+        {[{ id: 'team', label: t.wholeTeam }, ...people.map(p => ({ id: p.id, label: `${p.first} ${p.last}` }))].map((o, i) => (
+          <label class="choice"><input type="radio" name="recipient" value={o.id} checked={i === 0} /><span>{o.label}</span></label>
+        ))}
+      </fieldset>
+      <label>{f.name}<input name="name" required maxlength="100" autocomplete="name" /></label>
+      <label>{f.company}<input name="company" maxlength="100" autocomplete="organization" /></label>
+      <label>{f.email}<input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
+      <label>{f.phone}<input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+      <label class="wide">{f.message}<textarea name="message" required minlength="10" maxlength="5000" rows="7"></textarea></label>
+      <p class="wide note">{f.privacy} <a href={routes[lang].privacy}>{t.privacy}</a></p>
+      <div class="wide"><button class="button solid">{f.send}</button></div>
+      <p class="wide status" role="status"></p>
+    </form>
+    <aside>
+      <h2>{f.direct}</h2>
+      <p>{lead.first} {lead.last}<br />{lead[lang].role}</p>
+      <p><a href={`tel:${lead.phone.replaceAll(' ', '')}`}>{lead.phone}</a><br /><a href={`mailto:${lead.email}`}>{lead.email}</a></p>
+    </aside>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/contact.js';
+</script>

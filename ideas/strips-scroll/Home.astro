@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Strips from './Strips.astro';
+import { routes, ui, services, people, otherLang } from '../data/content.js';
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+---
+<Layout lang={lang} altHref={routes[otherLang(lang)].home} intro>
+  <div class="stage" style={`--count:${services.length}`}>
+    <div class="view">
+      <section class="hero">
+        <Strips name="hero" />
+        <div class="shutters" aria-hidden="true">{[0, 1, 2, 3].map(i => <i style={`--i:${i}`}></i>)}</div>
+        <div class="hero-copy">
+          <p>{t.offer}</p>
+          <h1>{t.slogan.map(line => <span class="line">{line.split(' ').map(w => <><span class="word">{w}</span>{' '}</>)}</span>)}</h1>
+        </div>
+      </section>
+      {services.map((s, i) => (
+        <section class:list={['service', i % 2 ? 'right' : 'left']}>
+          <Strips name={s.id} />
+          <div class="service-copy">
+            <h2>{s[lang].name}</h2>
+            <p>{s[lang].line}</p>
+            <a class="button" href={`${r.service}${s[lang].slug}/`} aria-label={`${t.more}: ${s[lang].name}`}>{t.more}</a>
+          </div>
+        </section>
+      ))}
+    </div>
+    <div class="anchor" id="leistungen"></div>
+  </div>
+
+  <section class="team">
+    <div class="team-view">
+      <div class="team-head">
+        <h2>{t.teamTitle}</h2>
+        <p>{t.teamIntro}</p>
+      </div>
+      <div class="tiles">
+        {people.map(p => (
+          <a class="tile" href={`${r.team}#${p.id}`}>
+            <div class="tile-photo">
+              <img src={`/images/${p.id}-1000.webp`} alt="" />
+              <ul>{p[lang].facts.map(f => <li>{f}</li>)}</ul>
+            </div>
+            <div class="tile-copy">
+              <h3>{p.first} {p.last}</h3>
+              <p><strong>{p[lang].role}</strong><br />{p[lang].line}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>{t.contactTitle}</h2>
+    <p>{t.contactIntro}</p>
+    <a class="button solid" href={r.contact}>{t.contact}</a>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/home.js';
+</script>

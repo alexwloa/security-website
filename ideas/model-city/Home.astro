@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { routes, ui, services, people, otherLang } from '../data/content.js';
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+---
+<Layout lang={lang} altHref={routes[otherLang(lang)].home} home>
+  <section class="hero" data-tone="clear">
+    <img src="/images/hero-2200.webp" srcset="/images/hero-1000.webp 1000w, /images/hero-2200.webp 2200w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" />
+    <div class="curtain" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p>{t.offer}</p>
+      <h1>{t.slogan.map(line => <span class="line">{line.split(' ').map(w => <><span class="word">{w}</span>{' '}</>)}</span>)}</h1>
+      <p class="motto">{t.motto}</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <p class="statement">{t.statement}</p>
+    <ul class="values">{t.values.map(v => <li>{v}</li>)}</ul>
+    <p class="area">{t.area}</p>
+  </section>
+
+  <section class="flight" data-tone="clear" style={`--stops:${services.length}`}>
+    <div class="flight-view">
+      <canvas aria-hidden="true"></canvas>
+      {services.map((s, i) => (
+        <article class:list={['stop', i % 2 ? 'right' : 'left']} id={s.id}>
+          <img src={`/flight/still-${s.id}.webp`} alt="" loading="lazy" />
+          <div class="stop-copy">
+            <h2>{s[lang].name}</h2>
+            <p>{s[lang].line}</p>
+            <a class="button" href={`${r.service}${s[lang].slug}/`} aria-label={`${t.more}: ${s[lang].name}`}>{t.more}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="team">
+    <div class="team-head">
+      <h2>{t.teamTitle}</h2>
+      <p>{t.teamIntro}</p>
+    </div>
+    <div class="tiles">
+      {people.map(p => (
+        <a class="tile" href={`${r.team}#${p.id}`}>
+          <h3>{p.first}<br />{p.last}</h3>
+          <ul>{p[lang].facts.map(f => <li>{f}</li>)}</ul>
+          <p><strong>{p[lang].role}</strong><br />{p[lang].line}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>{t.contactTitle}</h2>
+    <p>{t.contactIntro}</p>
+    <a class="button solid" href={r.contact}>{t.contact}</a>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/home.js';
+</script>

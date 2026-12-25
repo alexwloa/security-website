@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { routes, ui, services, otherLang } from '../data/content.js';
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+---
+<Layout lang={lang} title={t.services} altHref={routes[otherLang(lang)].service}>
+  <section class="page-head">
+    <h1>{t.services}</h1>
+    <p>{t.area}</p>
+  </section>
+  <ul class="services">
+    {services.map(s => (
+      <li>
+        <a href={`${r.service}${s[lang].slug}/`}>
+          <h2>{s[lang].name}</h2>
+          <p>{s[lang].line}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>
