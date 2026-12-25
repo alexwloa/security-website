@@ -6,7 +6,7 @@ const header = document.querySelector('.site-header');
 const hero = document.querySelector('.hero');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// The sentence appears word by word on white, grows into the headline, then the photo fades in behind it.
+// The sentence appears word by word on white, grows into the headline, then the white lifts off the photo.
 function playIntro() {
   const title = hero.querySelector('h1');
   const words = title.querySelectorAll('.word');
@@ -24,8 +24,8 @@ function playIntro() {
     .call(() => root.classList.remove('intro'))
     .to(words, { opacity: 1, duration: 0.6, stagger: 0.16, ease: 'power1.out' }, 0.15)
     .to(title, { x: 0, y: 0, scale: 1, duration: 1.25, ease: 'expo.inOut' }, '+=0.4')
-    .to(curtain, { opacity: 0, duration: 1.3, ease: 'power1.inOut' }, '-=0.6')
-    .fromTo(hero.querySelector('img'), { scale: 1.08 }, { scale: 1, duration: 1.8, ease: 'power3.out' }, '<')
+    .to(curtain, { yPercent: -101, duration: 1.3, ease: 'expo.inOut' }, '-=0.6')
+    .fromTo(hero.querySelector('img'), { scale: 1.14 }, { scale: 1, duration: 1.7, ease: 'power3.out' }, '<0.25')
     .to(rest, { autoAlpha: 1, duration: 0.6, ease: 'power1.out' }, '-=1')
     .set(curtain, { visibility: 'hidden' });
   const skip = () => tl.progress(1);

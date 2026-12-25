@@ -21,4 +21,9 @@ const r = routes[lang];
       </li>
     ))}
   </ul>
+
+  <section class="steps">
+    <h2>{t.stepsTitle}</h2>
+    <ol>{t.steps.map(step => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+  </section>
 </Layout>

@@ -62,19 +62,29 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; line-height: 1.04; text-
 .values { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 56px; margin: 64px 0 14px; font-size: clamp(1.1rem, 1.5vw, 1.5rem); }
 .area { color: var(--mute); font-size: clamp(1.1rem, 1.5vw, 1.5rem); }
 
-/* Home: services. Four full-width tiles, the last two side by side. */
-.offers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.offer { position: relative; grid-column: 1 / -1; min-height: max(82vh, 460px); display: flex; align-items: flex-end; background: var(--ink); color: var(--white); }
-.offer:nth-child(n+5) { grid-column: auto; min-height: max(68vh, 420px); }
-.offer img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.offer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / .78), rgb(0 0 0 / .5) 32%, transparent 68%); }
-.offer-text { position: relative; z-index: 1; width: 100%; padding: 60px var(--edge) clamp(30px, 5vh, 56px); }
-.offer:nth-child(even):nth-child(-n+4) .offer-text { text-align: right; }
-.offer h2 { font-size: clamp(2.6rem, 7.4vw, 9.5rem); letter-spacing: -.045em; line-height: 1; }
+/* Home: services, built like the opening: the photo runs out into white where the text stands. */
+.offers { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--ink); }
+.offer { position: relative; grid-column: 1 / -1; min-height: max(86vh, 480px); display: flex; align-items: center; overflow: clip; border-bottom: 2px solid var(--ink); }
+.photo { position: absolute; inset: 0 0 0 24%; }
+.photo img { width: 100%; height: 100%; }
+.photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fff, rgb(255 255 255 / .86) 22%, rgb(255 255 255 / .4) 44%, transparent 66%); }
+.offer:nth-child(even):nth-child(-n+4) { justify-content: flex-end; }
+.offer:nth-child(even):nth-child(-n+4) .photo { inset: 0 24% 0 0; }
+.offer:nth-child(even):nth-child(-n+4) .photo::before { transform: scaleX(-1); }
+.offer-text { position: relative; padding: 40px var(--edge); }
+.offer:nth-child(even):nth-child(-n+4) .offer-text { width: 47%; }
+.offer:nth-child(n+5) { grid-column: auto; min-height: max(76vh, 480px); align-items: flex-end; }
+.offer:nth-child(n+5) .photo { inset: 0 0 22%; }
+.offer:nth-child(n+5) .photo::before { background: linear-gradient(0deg, #fff, rgb(255 255 255 / .82) 18%, transparent 56%); }
+.offer:nth-child(5) { border-right: 2px solid var(--ink); }
+
+/* Photos emerge slowly from the white, once. */
+.motion .photo { opacity: 0; transition: opacity 1.5s ease-out; }
+.motion .photo.in { opacity: 1; }
+
+.offer h2 { font-size: clamp(2.6rem, 6.2vw, 8rem); letter-spacing: -.045em; line-height: 1; }
 .offer:nth-child(n+5) h2 { font-size: clamp(2.2rem, 3.6vw, 4.8rem); }
-.offer p { margin: 16px 0 26px; font-size: clamp(1.15rem, 1.6vw, 1.8rem); line-height: 1.3; }
-.offer .button:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
-.offer :focus-visible { outline-color: var(--white); }
+.offer p { margin: 18px 0 28px; font-size: clamp(1.15rem, 1.6vw, 1.8rem); line-height: 1.3; }
 
 /* The opening text fades while scrolling; the browser does this without a script. */
 @supports (animation-timeline: scroll()) {
@@ -243,10 +253,12 @@ footer nav a:hover { color: var(--ink); }
 
 
 @media (max-width: 899px) {
-  .offers { grid-template-columns: 1fr; gap: 8px; }
-  .offer, .offer:nth-child(n+5) { min-height: max(62svh, 400px); }
-  .offer h2, .offer:nth-child(n+5) h2 { font-size: clamp(2.5rem, 11vw, 4.6rem); }
-  .offer:nth-child(even):nth-child(-n+4) .offer-text { text-align: left; }
+  .offers { grid-template-columns: 1fr; }
+  .offer:nth-child(n):nth-child(n) { min-height: max(76svh, 480px); align-items: flex-end; justify-content: flex-start; border-right: 0; }
+  .offer:nth-child(n):nth-child(n) .photo { inset: 0 0 24%; }
+  .offer:nth-child(n):nth-child(n) .photo::before { background: linear-gradient(0deg, #fff, rgb(255 255 255 / .82) 14%, transparent 48%); }
+  .offer:nth-child(n):nth-child(n) .offer-text { width: 100%; padding-block: 0 34px; }
+  .offer h2, .offer:nth-child(n+5) h2 { font-size: clamp(2.2rem, 11vw, 4.6rem); }
 }
 @media (max-width: 899px) {
   .columns, .steps ol { grid-template-columns: 1fr; }

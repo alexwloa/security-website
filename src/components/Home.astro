@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ServicePhoto from './ServicePhoto.astro';
-import { routes, ui, services, people, otherLang } from '../data/content.js';
+import { asset, routes, ui, services, people, otherLang } from '../data/content.js';
 
 const { lang } = Astro.props;
 const t = ui[lang];
@@ -9,7 +9,7 @@ const r = routes[lang];
 ---
 <Layout lang={lang} altHref={routes[otherLang(lang)].home} home>
   <section class="hero" data-tone="clear">
-    <img src="/images/hero-2200.webp" srcset="/images/hero-1000.webp 1000w, /images/hero-2200.webp 2200w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" />
+    <img src={asset('images/hero-2200.webp')} srcset={`${asset('images/hero-1000.webp')} 1000w, ${asset('images/hero-2200.webp')} 2200w`} sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" />
     <div class="curtain" aria-hidden="true"></div>
     <div class="hero-copy">
       <p>{t.offer}</p>
@@ -27,7 +27,7 @@ const r = routes[lang];
   <div class="offers">
     {services.map(s => (
       <section class="offer">
-        <ServicePhoto id={s.id} sizes="100vw" />
+        <div class="photo"><ServicePhoto id={s.id} sizes="(max-width: 899px) 100vw, 76vw" /></div>
         <div class="offer-text">
           <h2>{s[lang].name}</h2>
           <p>{s[lang].line}</p>

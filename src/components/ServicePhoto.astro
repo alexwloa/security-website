@@ -1,5 +1,7 @@
 ---
+import { asset } from '../data/content.js';
+
 const { id, sizes, loading = 'lazy' } = Astro.props;
-const src = `/images/service-${id}`;
+const src = asset(`images/service-${id}`);
 ---
 <img src={`${src}-large.webp`} srcset={`${src}-small.webp 900w, ${src}-large.webp 2000w`} sizes={sizes} width="2000" height="1333" alt="" loading={loading} decoding="async" />

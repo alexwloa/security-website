@@ -20,3 +20,7 @@ Four black strips with the names fill the screen and draw apart into the team ti
 ## model-city (2026-12-25)
 
 Camera flight through a white 3D model city, black figures = the team. Dropped: looked generic and stuttered on the user's screen. `render/` is the offline renderer (needs `npm i -D three`, expects to sit in the project root), `flight/` holds the finished frames.
+
+## drawn-city (2026-12-25)
+
+Coloured model city built entirely in code. The user liked only the view from above with the route (`planning.webp`); the close-up scenes with people looked like AI slop. To render it again, run `npm i three@0.188` in this folder, then `node render/render.mjs out 1800x1200 1 64 24`.

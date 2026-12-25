@@ -44,11 +44,6 @@ const who = Object.entries(s.who).map(([pid, reason]) => ({ person: personById(p
     </div>
   </section>
 
-  <section class="steps">
-    <h2>{t.stepsTitle}</h2>
-    <ol>{t.steps.map(step => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
-  </section>
-
   <a class="next" href={`${routes[lang].service}${next.slug}/`}>
     <span>{t.next}</span>
     <strong>{next.name}</strong>

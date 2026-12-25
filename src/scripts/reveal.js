@@ -39,5 +39,5 @@ export function revealOnScroll() {
     }
   }, { rootMargin: '0px 0px -14% 0px' });
   document.querySelectorAll('[data-fly]').forEach(split);
-  document.querySelectorAll('[data-fly], .tiles').forEach(e => observer.observe(e));
+  document.querySelectorAll('[data-fly], .tiles, .photo').forEach(e => observer.observe(e));
 }

@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { routes, ui, people, personById, otherLang } from '../data/content.js';
+import { asset, routes, ui, people, personById, otherLang } from '../data/content.js';
 
 const { lang } = Astro.props;
 const t = ui[lang];
@@ -14,7 +14,7 @@ const lead = personById('calum');
     <p>{t.contactIntro}</p>
   </section>
   <section class="contact">
-    <form action="/contact.php" method="post" data-failed={f.failed}>
+    <form action={asset('contact.php')} method="post" data-failed={f.failed}>
       <input type="hidden" name="lang" value={lang} />
       <p class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></p>
       <fieldset class="wide">

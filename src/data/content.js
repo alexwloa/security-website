@@ -1,9 +1,11 @@
 // "Name" is a placeholder for the company name. Facts about the team come from their flyer.
 export const BRAND = 'Name';
 
+export const asset = path => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
+
 export const routes = {
-  de: { home: '/', service: '/leistungen/', team: '/team/', contact: '/kontakt/', imprint: '/impressum/', privacy: '/datenschutz/' },
-  en: { home: '/en/', service: '/en/services/', team: '/en/team/', contact: '/en/contact/', imprint: '/en/legal-notice/', privacy: '/en/privacy/' },
+  de: { home: asset(''), service: asset('leistungen/'), team: asset('team/'), contact: asset('kontakt/'), imprint: asset('impressum/'), privacy: asset('datenschutz/') },
+  en: { home: asset('en/'), service: asset('en/services/'), team: asset('en/team/'), contact: asset('en/contact/'), imprint: asset('en/legal-notice/'), privacy: asset('en/privacy/') },
 };
 
 export const ui = {

@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/host-grotesk';
 import '../styles/global.css';
-import { BRAND, routes, ui, otherLang } from '../data/content.js';
+import { asset, BRAND, routes, ui, otherLang } from '../data/content.js';
 
 const { lang, title, altHref, home = false } = Astro.props;
 const t = ui[lang];
@@ -16,7 +16,7 @@ const other = otherLang(lang);
     <meta name="robots" content="noindex" />
     <meta name="description" content={t.description} />
     <title>{title ? `${title} – ${BRAND}` : `${BRAND} – ${t.title}`}</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     <link rel="alternate" hreflang={other} href={altHref} />
     {home && (
       <script is:inline>
