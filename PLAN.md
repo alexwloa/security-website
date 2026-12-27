@@ -30,7 +30,7 @@ Open idea: "Plan your assignment". Visitors pick occasion, number of people and 
 - [ ] Contact form on the real web host, mail does not land in spam
 - [ ] Legal notice and privacy filled in and checked by a professional
 - [x] All links, both languages, own 404 page (`npm test`)
-- [ ] Dependency warnings (`npm audit`), needs Node 22.23.4 or newer for the current Astro
+- [ ] Dependency warnings (`npm audit`): the remaining ones come from `svgo` inside Astro, only used while building; update Astro once it is fixed there
 
 ## 3. Launch
 - [ ] Domain and web host with PHP and HTTPS

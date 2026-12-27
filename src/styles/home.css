@@ -44,7 +44,7 @@
   .offers { grid-template-columns: 1fr 1fr; }
   .offer-text { width: auto; padding-block: 40px; }
   .offer:nth-child(-n+4) { grid-column: 1 / -1; min-height: max(86vh, 480px); align-items: center; }
-  .offer:nth-child(-n+4) h2 { font-size: clamp(2.6rem, 6.2vw, 8rem); }
+  .offer:nth-child(-n+4) h2 { font-size: clamp(2.6rem, 6vw, 8rem); }
   .offer:nth-child(-n+4) .photo { inset: 0 0 0 24%; }
   .offer:nth-child(-n+4) .photo::before { background: linear-gradient(90deg, #fff 4px, rgb(255 255 255 / .86) 22%, rgb(255 255 255 / .4) 44%, transparent 66%); }
   .offer:nth-child(2), .offer:nth-child(4) { justify-content: flex-end; }
@@ -55,6 +55,13 @@
   .offer:nth-child(n+5) .photo { inset: 0 0 22%; }
   .offer:nth-child(n+5) .photo::before { background: linear-gradient(0deg, #fff 4px, rgb(255 255 255 / .82) 18%, transparent 56%); }
   .offer:nth-child(5) { border-right: 2px solid var(--ink); }
+}
+
+/* Low screens (small phones, phones held sideways, 200 % zoom): the photo ends higher, so the heading stays readable. */
+@media (max-width: 899px) and (max-height: 760px) {
+  .offer { min-height: 520px; }
+  .offer h2 { font-size: clamp(2.2rem, 11vw, 3rem); }
+  .photo { bottom: 38%; }
 }
 
 /* Photos emerge slowly from the white, once. */
@@ -106,6 +113,10 @@
 .closing address a { display: block; width: fit-content; max-width: 100%; overflow-wrap: anywhere; font-size: clamp(1.25rem, 2.1vw, 2.2rem); letter-spacing: -.025em; line-height: 1.5; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .closing address a:hover { text-decoration-thickness: 2px; }
 
+@media (max-width: 899px) {
+  .team-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+
 @media (max-width: 759px) {
   .hero h1 { font-size: 15vw; margin: 12px 0 14px; }
   .hero img { object-position: 74% 0; }
@@ -116,7 +127,7 @@
   .closing { gap: 36px; padding-block: var(--space); }
   .closing p { margin: 16px 0 26px; }
   .closing address p { margin-bottom: 12px; }
-  .team-head { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 30px; }
+  .team-head { margin-bottom: 30px; }
   .tiles { grid-template-columns: 1fr; gap: 8px; }
   .tile { min-height: 0; padding: 20px; }
   .tile h3 br { display: none; }
