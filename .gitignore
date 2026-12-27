@@ -7,3 +7,5 @@ dist/
 # Holds the real addresses; only the example belongs in git.
 public/contact-config.php
 .DS_Store
+# Material from the team, not part of the site.
+bilder/
