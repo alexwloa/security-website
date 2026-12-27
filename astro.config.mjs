@@ -10,5 +10,9 @@ export default defineConfig({
   devToolbar: { enabled: false },
   // The content security policy in Layout.astro allows no inline code.
   build: { inlineStylesheets: 'never' },
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: {
+    build: { assetsInlineLimit: 0 },
+    // Otherwise a build next to the running dev server removes its copy of gsap and the opening stops working there.
+    optimizeDeps: { exclude: ['gsap'] },
+  },
 });

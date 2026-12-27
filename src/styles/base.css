@@ -7,6 +7,7 @@
   --soft: #ececec;
   --header: 74px;
   --edge: clamp(18px, 2.8vw, 54px);
+  --space: 52px; /* above and below every section on phones */
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -65,7 +66,7 @@ footer nav a:hover { color: var(--ink); }
   .header-contact { grid-area: 1 / 2; padding: 7px 16px 8px; }
   .lang { grid-area: 2 / 2; justify-content: flex-end; }
   .site-header nav a, .lang > * { padding-block: 5px; }
-  .page-head { padding-top: calc(var(--header) + 50px); }
+  .page-head { padding-block: calc(var(--header) + 36px) 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

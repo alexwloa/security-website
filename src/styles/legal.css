@@ -7,5 +7,7 @@
 mark { background: #e2e2e2; color: inherit; padding: 1px 4px; }
 
 @media (max-width: 759px) {
+  .legal { padding-block: calc(var(--header) + 36px) 24px; }
+  .legal h1 { margin-bottom: 32px; }
   .legal section { grid-template-columns: 1fr; }
 }

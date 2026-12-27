@@ -12,6 +12,7 @@
 }
 
 @media (max-width: 759px) {
-  .profiles article { grid-template-columns: 1fr; gap: 22px; }
+  .profiles { padding-bottom: 0; }
+  .profiles article { grid-template-columns: 1fr; gap: 22px; padding-block: 34px; }
   .profiles .facts, .profiles .links { grid-column: 1; }
 }

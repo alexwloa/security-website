@@ -25,6 +25,6 @@ legend { margin-bottom: 10px; padding: 0; }
 .contact address a { display: block; width: fit-content; }
 
 @media (max-width: 759px) {
-  .contact { grid-template-columns: 1fr; padding-bottom: 80px; }
+  .contact { grid-template-columns: 1fr; gap: 44px; padding-bottom: 28px; }
   .contact form { grid-template-columns: 1fr; }
 }

@@ -36,14 +36,16 @@
 
 @media (max-width: 899px) {
   .columns, .steps ol { grid-template-columns: 1fr; }
-  .columns { padding-block: 56px 64px; }
-  .steps { padding-block: 64px; }
+  .columns { gap: 36px; padding-block: var(--space); }
+  .steps { padding-block: var(--space); }
   .steps > h2 { margin-bottom: 34px; }
 }
 
 @media (max-width: 759px) {
-  .services { padding-bottom: 80px; }
+  .services { padding-bottom: 0; }
+  .services li:last-child a { border-bottom: 0; }
   .services a { grid-template-columns: 1fr; }
-  .detail { grid-template-columns: 1fr; padding-block: 56px 70px; }
+  .detail { grid-template-columns: 1fr; gap: 48px; padding-block: var(--space); }
+  .next { padding-block: 44px var(--space); }
   .who li a { grid-template-columns: 1fr; gap: 6px; padding: 18px; }
 }
