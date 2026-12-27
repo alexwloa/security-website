@@ -32,6 +32,7 @@ jobs:
       - run: npm test
         env:
           BASE_PATH: /${{ github.event.repository.name }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io
       # GitHub Pages cannot run PHP and does not read .htaccess.
       - run: rm dist/*.php dist/.htaccess
       - uses: actions/upload-pages-artifact@v5

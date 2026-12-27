@@ -21,7 +21,7 @@ const who = Object.entries(s.who).map(([pid, reason]) => ({ person: personById(p
     <p>{s.text}</p>
   </section>
 
-  <div class="wide-photo"><ServicePhoto id={id} sizes="100vw" loading="eager" /></div>
+  <div class="wide-photo"><ServicePhoto id={id} alt={s.photo} sizes="100vw" loading="eager" /></div>
 
   <section class="columns">
     {s.details.map(d => <div><h2>{d.title}</h2><p>{d.text}</p></div>)}

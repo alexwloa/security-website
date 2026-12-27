@@ -1,6 +1,10 @@
 import { defineConfig } from 'astro/config';
 
+// The final address, for example 'https://example.com'. Search engines are kept out until it is set.
+const DOMAIN = undefined;
+
 export default defineConfig({
+  site: process.env.SITE_URL ?? DOMAIN,
   // GitHub Pages serves the preview from a subfolder.
   base: process.env.BASE_PATH ?? '/',
   devToolbar: { enabled: false },

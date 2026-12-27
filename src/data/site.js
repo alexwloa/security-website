@@ -3,6 +3,9 @@ export const BRAND = 'Name';
 
 export const asset = path => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
 
+// Launched means: the final domain is set in astro.config.mjs and this is not the preview in a subfolder.
+export const LAUNCHED = Boolean(import.meta.env.SITE) && import.meta.env.BASE_URL === '/';
+
 // Every operative holds this qualification.
 export const QUALIFICATION = 'Executive Close Protection Level 3';
 

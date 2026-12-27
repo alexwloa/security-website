@@ -11,6 +11,8 @@ Goal: a visitor understands the offer at once and calls or writes.
 - `ideas/` holds parked ideas with working files, see `ideas/README.md`.
 - `public/contact.php` sends the contact form (needs a web host with PHP); copy `public/contact-config.example.php` to `contact-config.php` for the addresses, that file stays out of git. The recipients are repeated in `contact.php`, `npm test` compares them.
 - `src/styles/base.css` applies everywhere, the other style files belong to the page of the same name.
+- `Seo.astro` holds everything for search engines and link previews. `noindex` disappears by itself once `DOMAIN` in `astro.config.mjs` is set; the GitHub preview always stays out of search engines.
+- Team tiles: facts appear on hover with a mouse from 1300px, everywhere else they are always visible.
 - `Layout.astro` sets a content security policy: no inline scripts or `style` attributes. `public/.htaccess` holds security headers, caching and the 404 page for Apache.
 - The photos in `src/assets/` are Pexels stock; Astro creates the sizes for the site. Service photo ids: protection 8425367, planning 6759307, transport 17016698, events 20733081, support (`ideas/stock-photos/protection-2200.webp`), discreet 5378693.
 - `src/data/legal.js`: legal notice and privacy text; `[...]` marks details still missing.

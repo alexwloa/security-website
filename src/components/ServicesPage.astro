@@ -8,7 +8,7 @@ import '../styles/services.css';
 const { lang } = Astro.props;
 const t = ui[lang];
 ---
-<Layout lang={lang} title={t.services} altHref={routes[otherLang(lang)].service}>
+<Layout lang={lang} title={t.servicesTitle} description={t.servicesDescription} altHref={routes[otherLang(lang)].service}>
   <section class="page-head">
     <h1>{t.services}</h1>
     <p>{t.area}</p>

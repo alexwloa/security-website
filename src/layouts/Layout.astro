@@ -1,10 +1,11 @@
 ---
 import '@fontsource-variable/host-grotesk';
 import '../styles/base.css';
+import Seo from '../components/Seo.astro';
 import { asset, BRAND, routes, otherLang } from '../data/site.js';
 import { ui } from '../data/ui.js';
 
-const { lang, title, altHref, home = false } = Astro.props;
+const { lang, title, altHref, home = false, listed = true } = Astro.props;
 const t = ui[lang];
 const { description = t.description } = Astro.props;
 // Only our own files may load or run. The dev server needs inline code, so this applies to the build.
@@ -18,11 +19,8 @@ const other = otherLang(lang);
     <meta charset="utf-8" />
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={policy} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <meta name="description" content={description} />
-    <title>{title ? `${title} – ${BRAND}` : `${BRAND} – ${t.title}`}</title>
+    <Seo lang={lang} title={title ? `${title} – ${BRAND}` : `${t.title} – ${BRAND}`} description={description} altHref={altHref} home={home} listed={listed} />
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
-    <link rel="alternate" hreflang={other} href={altHref} />
     {home && <script is:inline src={asset('intro.js')}></script>}
   </head>
   <body>

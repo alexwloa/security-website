@@ -8,6 +8,7 @@ export const services = [
       slug: 'personenschutz',
       name: 'Personenschutz',
       line: 'High Profile oder Low Profile, im Beruf, privat und auf Reisen',
+      photo: 'Personenschützer mit Schirm begleitet eine Kundin',
       text: 'Wir schützen gefährdete und exponierte Personen im beruflichen und privaten Umfeld. High Profile heißt: Wir sind deutlich sichtbar und schrecken ab. Low Profile heißt: Wir bleiben unauffällig im Hintergrund. Was besser passt, stimmen wir vorab mit Ihnen ab.',
       details: [
         { title: 'Im Beruf', text: 'Wir begleiten Sie zu Terminen, Verhandlungen und öffentlichen Auftritten. Vorher klären wir, wer Sie erwartet, wie Sie ankommen und wie Sie den Ort wieder verlassen.' },
@@ -21,6 +22,7 @@ export const services = [
       slug: 'close-protection',
       name: 'Close protection',
       line: 'High profile or low profile, at work, in private and on the move',
+      photo: 'Operative with an umbrella escorting a client',
       text: 'We accompany people who need protection without taking over their day. High profile means we are clearly visible and act as a deterrent. Low profile means we stay unnoticed in the background. We agree with you beforehand which one fits.',
       details: [
         { title: 'At work', text: 'We accompany you to meetings, negotiations and public appearances. Beforehand we clarify who is expecting you, how you arrive and how you leave.' },
@@ -37,6 +39,7 @@ export const services = [
       slug: 'planung',
       name: 'Planung und Risikoanalyse',
       line: 'Vorabprüfung von Orten, Strecken und Abläufen',
+      photo: 'Straßenkarte mit eingezeichneten Strecken',
       text: 'Wirksamer Schutz beginnt mit der Vorbereitung. Wir bewerten die Gefährdungslage, prüfen Orte und Strecken und legen das Vorgehen für den Ernstfall fest.',
       details: [
         { title: 'Gefährdung einschätzen', text: 'Wir sprechen mit Ihnen über Anlass, Umfeld und bekannte Vorfälle. Daraus ergibt sich, welcher Schutz nötig ist und worauf Sie verzichten können.' },
@@ -50,6 +53,7 @@ export const services = [
       slug: 'planning',
       name: 'Planning and risk assessment',
       line: 'Places, routes and schedules checked in advance',
+      photo: 'Road map with marked routes',
       text: 'Most of the work happens before you set off. We look at places and routes and decide what happens if something goes wrong.',
       details: [
         { title: 'Assessing the threat', text: 'We talk to you about the occasion, the surroundings and any known incidents. That shows which protection you need and what you can do without.' },
@@ -66,6 +70,7 @@ export const services = [
       slug: 'transport',
       name: 'Sicherer Transport',
       line: 'Begleitete Fahrten von Tür zu Tür',
+      photo: 'Schwarze Limousine und Geländewagen in einer Tiefgarage',
       text: 'Wir planen Ihre Fahrt, stellen auf Wunsch den Fahrer und begleiten Sie bis an Ihr Ziel.',
       details: [
         { title: 'Vor der Fahrt', text: 'Wir legen Strecke, Abfahrtszeit und Ausweichroute fest. Ob Ihr eigenes Fahrzeug oder ein Mietwagen genutzt wird, klären wir vorab mit Ihnen.' },
@@ -79,6 +84,7 @@ export const services = [
       slug: 'transport',
       name: 'Secure transport',
       line: 'From pick-up to the front door',
+      photo: 'Black saloon and off-road vehicle in an underground car park',
       text: 'We plan the journey, drive or escort you, and stay until you have arrived.',
       details: [
         { title: 'Before the journey', text: 'We set the route, departure time and an alternative. Whether we use your own vehicle or a hire car is agreed with you beforehand.' },
@@ -95,6 +101,7 @@ export const services = [
       slug: 'veranstaltungen',
       name: 'Veranstaltungen',
       line: 'Personenschutz bei Konferenzen, Auftritten und Empfängen',
+      photo: 'Voll besetzter Saal bei einem Vortrag',
       text: 'Wir begleiten Gäste, Redner und Gastgeber bei öffentlichen und geschlossenen Veranstaltungen und stimmen Zugänge und Wege vorab mit dem Veranstalter ab.',
       details: [
         { title: 'Vor der Veranstaltung', text: 'Wir stimmen uns mit dem Veranstalter und dem Sicherheitsdienst vor Ort ab. Eingänge, Wege, Aufenthaltsräume und Ausgänge sehen wir uns vorher an.' },
@@ -108,6 +115,7 @@ export const services = [
       slug: 'events',
       name: 'Events and venues',
       line: 'Protection where many people come together',
+      photo: 'Full auditorium during a talk',
       text: 'In a crowd, overview is everything. We keep routes clear, watch the entrances and stay with the person who matters.',
       details: [
         { title: 'Before the event', text: 'We coordinate with the organiser and on-site security. We look at entrances, routes, waiting rooms and exits in advance.' },
@@ -124,6 +132,7 @@ export const services = [
       slug: 'verstaerkung',
       name: 'Verstärkung für Ihr Team',
       line: 'Sicherheitseinsätze und Teamunterstützung',
+      photo: 'Zwei Männer in Anzügen auf der Westminster Bridge in London',
       text: 'Für Sicherheitsunternehmen und Firmen mit eigener Sicherheitsabteilung. Wir unterstützen Ihre Einsätze als gesamtes Team oder mit einzelnen Einsatzkräften.',
       details: [
         { title: 'Für Sicherheitsunternehmen', text: 'Wir ergänzen Ihr Team, wenn Ihnen für einen Auftrag Personal fehlt. Dabei arbeiten wir nach Ihren Vorgaben und in Ihrer Einsatzstruktur.' },
@@ -137,6 +146,7 @@ export const services = [
       slug: 'team-support',
       name: 'Support for your team',
       line: 'Security operations and team support',
+      photo: 'Two men in suits on Westminster Bridge in London',
       text: 'For security firms and companies with their own protection team. We fit into your operation, as a whole team or with single operatives.',
       details: [
         { title: 'For security firms', text: 'We add to your team when you are short of staff for a contract. We work to your instructions and within your structure.' },
@@ -153,6 +163,7 @@ export const services = [
       slug: 'diskreter-schutz',
       name: 'Diskreter Schutz',
       line: 'Unauffällig und auf Sie abgestimmt',
+      photo: 'Zwei Personen im Gespräch in einer Hotellobby',
       text: 'Nicht jeder Schutz soll sichtbar sein. Low Profile heißt: Wir halten uns im Hintergrund, passen uns Ihrem Tagesablauf an und bleiben dennoch in Ihrer Nähe.',
       details: [
         { title: 'Unauffällig im Auftreten', text: 'Kleidung und Verhalten passen wir dem Anlass an. Für Außenstehende sind wir nicht als Personenschutz zu erkennen, wenn Sie das wünschen.' },
@@ -166,6 +177,7 @@ export const services = [
       slug: 'discreet-protection',
       name: 'Discreet protection',
       line: 'Unobtrusive and focused on you',
+      photo: 'Two people talking in a hotel lobby',
       text: 'Not all protection should be visible. Low profile means we stay in the background, adapt to your day and remain close to you.',
       details: [
         { title: 'Unobtrusive in appearance', text: 'We adapt clothing and behaviour to the occasion. If you wish, nobody around you will recognise us as protection.' },

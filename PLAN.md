@@ -9,16 +9,17 @@ Open idea: "Plan your assignment". Visitors pick occasion, number of people and 
 
 ## 2. Check before launch
 **Speed**
-- [ ] Lighthouse on phone and desktop for every page type
+- [x] Lighthouse on phone and desktop (2026-12-27: SEO, accessibility, best practices 100, speed 96 to 100); repeat on the real web host
 - [ ] No stutter while scrolling, also on a weak laptop and an older phone
 - [x] Image sizes
 - [ ] Caching headers work on the web host (`.htaccess`)
 
 **Search engines**
-- [ ] Remove `noindex` at launch
+- [ ] Set `DOMAIN` in `astro.config.mjs` at launch, that removes `noindex` and fills the sitemap
+- [ ] Register the site with Google Search Console and create a Google business profile
 - [x] Own title and description per page
-- [ ] Canonical and language links with the final domain, sitemap, robots.txt
-- [ ] Preview image for WhatsApp and LinkedIn, structured data
+- [x] Canonical and language links, sitemap, robots.txt
+- [x] Preview image for WhatsApp and LinkedIn, structured data
 
 **Devices**
 - [ ] iPhone Safari, Android Chrome, iPad upright and sideways

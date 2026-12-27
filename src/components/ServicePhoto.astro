@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
-const { id, sizes, loading = 'lazy' } = Astro.props;
+const { id, alt, sizes, loading = 'lazy' } = Astro.props;
 const photos = import.meta.glob('../assets/services/*.jpg', { eager: true, import: 'default' });
 ---
-<Image src={photos[`../assets/services/${id}.jpg`]} widths={[640, 960, 1440, 2000]} sizes={sizes} quality={74} alt="" loading={loading} />
+<Image src={photos[`../assets/services/${id}.jpg`]} widths={[640, 960, 1440, 2000]} sizes={sizes} quality={74} alt={alt} loading={loading} />

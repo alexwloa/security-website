@@ -33,7 +33,8 @@
 .offer { position: relative; min-height: max(76svh, 480px); display: flex; align-items: flex-end; overflow: clip; border-bottom: 2px solid var(--ink); }
 .photo { position: absolute; inset: 0 0 24%; }
 .photo img { width: 100%; height: 100%; }
-.photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #fff, rgb(255 255 255 / .82) 14%, transparent 48%); }
+/* Slightly larger than the photo, otherwise its edge shows as a thin line on some screens. */
+.photo::before { content: ""; position: absolute; inset: -2px; background: linear-gradient(0deg, #fff 4px, rgb(255 255 255 / .82) 14%, transparent 48%); }
 .offer-text { position: relative; width: 100%; padding: 0 var(--edge) 34px; }
 .offer h2 { font-size: clamp(2.2rem, 11vw, 4.6rem); letter-spacing: -.045em; line-height: 1; }
 .offer p { margin: 18px 0 28px; font-size: clamp(1.15rem, 1.6vw, 1.8rem); line-height: 1.3; }
@@ -45,14 +46,14 @@
   .offer:nth-child(-n+4) { grid-column: 1 / -1; min-height: max(86vh, 480px); align-items: center; }
   .offer:nth-child(-n+4) h2 { font-size: clamp(2.6rem, 6.2vw, 8rem); }
   .offer:nth-child(-n+4) .photo { inset: 0 0 0 24%; }
-  .offer:nth-child(-n+4) .photo::before { background: linear-gradient(90deg, #fff, rgb(255 255 255 / .86) 22%, rgb(255 255 255 / .4) 44%, transparent 66%); }
+  .offer:nth-child(-n+4) .photo::before { background: linear-gradient(90deg, #fff 4px, rgb(255 255 255 / .86) 22%, rgb(255 255 255 / .4) 44%, transparent 66%); }
   .offer:nth-child(2), .offer:nth-child(4) { justify-content: flex-end; }
   .offer:is(:nth-child(2), :nth-child(4)) .photo { inset: 0 24% 0 0; }
   .offer:is(:nth-child(2), :nth-child(4)) .photo::before { transform: scaleX(-1); }
   .offer:is(:nth-child(2), :nth-child(4)) .offer-text { width: 47%; }
   .offer:nth-child(n+5) h2 { font-size: clamp(2.2rem, 3.6vw, 4.8rem); }
   .offer:nth-child(n+5) .photo { inset: 0 0 22%; }
-  .offer:nth-child(n+5) .photo::before { background: linear-gradient(0deg, #fff, rgb(255 255 255 / .82) 18%, transparent 56%); }
+  .offer:nth-child(n+5) .photo::before { background: linear-gradient(0deg, #fff 4px, rgb(255 255 255 / .82) 18%, transparent 56%); }
   .offer:nth-child(5) { border-right: 2px solid var(--ink); }
 }
 
@@ -71,24 +72,27 @@
 .team-head h2 { font-size: clamp(2.3rem, 4.4vw, 5rem); max-width: 14ch; }
 .team-head p { max-width: 46ch; font-size: 1.15rem; line-height: 1.4; color: var(--mute); }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.tile { min-width: 0; min-height: 300px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; background: var(--soft); }
+.tile { min-width: 0; min-height: 300px; padding: 24px; display: flex; flex-direction: column; gap: 20px; background: var(--soft); }
 .tile h3 { font-size: clamp(1.7rem, 3vw, 3.6rem); }
 .tile p { color: var(--mute); line-height: 1.35; }
 .tile p strong { color: var(--ink); }
-.tile ul { display: none; }
+.tile ul { order: 1; }
+.tile li { padding-top: 9px; line-height: 1.3; }
 
-@media (min-width: 1100px) {
-  .tiles { display: flex; height: 460px; }
-  .tile { flex: 1 1 0; transition: flex-grow .5s cubic-bezier(.2, .8, .2, 1), transform .9s cubic-bezier(.16, 1, .3, 1); }
+@media (min-width: 1300px) {
+  .tiles { display: flex; min-height: 500px; }
+  .tile ul { order: 0; margin-top: auto; }
+  .tile { flex: 1 1 0; justify-content: space-between; transition: flex-grow .5s cubic-bezier(.2, .8, .2, 1), transform .9s cubic-bezier(.16, 1, .3, 1); }
   .tile:nth-child(2) { --i: 1; }
   .tile:nth-child(3) { --i: 2; }
   .tile:nth-child(4) { --i: 3; }
   .motion .tiles:not(.in) .tile { transform: translateY(calc(50px + var(--i, 0) * 45px)); }
 }
 
-@media (min-width: 1100px) and (hover: hover) {
-  .tile ul { display: block; margin-top: auto; width: 270px; max-width: 100%; opacity: 0; transition: opacity .2s; }
-  .tile li { padding-top: 9px; line-height: 1.3; }
+/* With a mouse the facts appear on hover, everywhere else they are always there. */
+@media (min-width: 1300px) and (hover: hover) {
+  .tiles { height: 500px; }
+  .tile ul { width: 270px; max-width: 100%; opacity: 0; transition: opacity .2s; }
   .tile:hover, .tile:focus-visible { flex-grow: 1.35; }
   .tile:hover ul, .tile:focus-visible ul { opacity: 1; transition: opacity .3s .15s; }
 }
@@ -110,7 +114,7 @@
   .values { gap: 8px 28px; margin-top: 36px; }
   .team { padding-block: 80px; }
   .team-head { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 30px; }
-  .tiles { gap: 8px; }
-  .tile { min-height: 250px; padding: 16px; }
-  .tile p { font-size: .95rem; }
+  .tiles { grid-template-columns: 1fr; gap: 8px; }
+  .tile { min-height: 0; padding: 20px; }
+  .tile h3 br { display: none; }
 }

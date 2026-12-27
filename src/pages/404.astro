@@ -6,7 +6,7 @@ import { ui } from '../data/ui.js';
 // The server shows this one page for both languages.
 const parts = [{ lang: 'en', Heading: 'h1' }, { lang: 'de', Heading: 'h2' }];
 ---
-<Layout lang="en" title={ui.en.notFound.title} altHref={routes.de.home}>
+<Layout lang="en" title={ui.en.notFound.title} altHref={routes.de.home} listed={false}>
   {parts.map(({ lang, Heading }) => (
     <section class="page-head" lang={lang}>
       <Heading>{ui[lang].notFound.title}</Heading>

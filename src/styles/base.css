@@ -58,10 +58,13 @@ footer nav a:hover { color: var(--ink); }
 
 @media (max-width: 759px) {
   :root { --header: 92px; }
-  .site-header { grid-template-columns: 1fr auto; align-content: center; gap: 4px 16px; }
-  .site-header nav { grid-row: 2; grid-column: 1 / -1; gap: 22px; }
-  .header-end { gap: 16px; }
-  .header-contact { padding: 7px 16px 8px; }
+  /* Two rows with shared edges: name and contact, pages and language. */
+  .site-header { grid-template-columns: 1fr auto; align-content: center; gap: 2px 16px; }
+  .site-header nav { grid-row: 2; gap: 22px; }
+  .header-end { display: contents; }
+  .header-contact { grid-area: 1 / 2; padding: 7px 16px 8px; }
+  .lang { grid-area: 2 / 2; justify-content: flex-end; }
+  .site-header nav a, .lang > * { padding-block: 5px; }
   .page-head { padding-top: calc(var(--header) + 50px); }
 }
 
