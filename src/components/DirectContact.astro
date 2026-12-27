@@ -1,0 +1,10 @@
+---
+import { lead } from '../data/team.js';
+
+const { lang } = Astro.props;
+---
+<address>
+  <p>{lead.first} {lead.last}<br />{lead[lang].role}</p>
+  <a href={`tel:${lead.phone.replaceAll(' ', '')}`}>{lead.phone}</a>
+  <a href={`mailto:${lead.email}`}>{lead.email}</a>
+</address>

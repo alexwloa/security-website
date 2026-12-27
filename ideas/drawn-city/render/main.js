@@ -1,7 +1,8 @@
 // Renders frames and posts them to render.mjs. Light is averaged over many shadow-mapped
 // directions (sun disc plus sky dome), which gives soft shadows without a path tracer.
 import * as THREE from 'three';
-import { createCity } from './scene.js';
+import { reflection } from './sky.js';
+const { createCity } = await import(`./${new URLSearchParams(location.search).get('scene') ?? 'scene'}.js`);
 
 const query = new URLSearchParams(location.search);
 const [W, H] = query.get('size').split('x').map(Number);
@@ -21,8 +22,9 @@ log('GPU ' + (info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'unknown'))
 addEventListener('error', e => log('ERROR ' + e.message));
 addEventListener('unhandledrejection', e => log('ERROR ' + (e.reason?.stack ?? e.reason)));
 
+const SUN_DIR = new THREE.Vector3(-0.66, 0.62, 0.36).normalize();
 const camera = new THREE.PerspectiveCamera(34, W / H, 1, 1200);
-const { scene, shot: { from, to, fov, shift } } = createCity(times[0], ({ from, to, fov }) => {
+const { scene, cars, shot: { from, to, fov, shift, near } } = createCity(times[0], ({ from, to, fov }) => {
   camera.fov = fov; camera.updateProjectionMatrix();
   camera.position.set(...from); camera.lookAt(...to); camera.updateMatrixWorld();
   const seen = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
@@ -32,6 +34,7 @@ const lamp = new THREE.DirectionalLight(0xffffff, 1);
 lamp.castShadow = true;
 lamp.shadow.mapSize.set(4096, 4096);
 const bounce = new THREE.AmbientLight('#ffdcb8', 0.35);
+if (cars) cars(reflection(renderer, scene, SUN_DIR, near ?? to));
 scene.add(lamp, lamp.target, bounce);
 
 const float = { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
@@ -46,14 +49,13 @@ const show = pass('uniform sampler2D map; varying vec2 v; void main(){ vec3 c = 
 const draw = (material, target) => { quad.material = material; renderer.setRenderTarget(target); renderer.autoClear = false; renderer.render(quad, flat); renderer.autoClear = true; };
 
 const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
-const SUN_DIR = new THREE.Vector3(-0.66, 0.62, 0.36).normalize();
 const across = new THREE.Vector3().crossVectors(SUN_DIR, new THREE.Vector3(0, 1, 0)).normalize();
 const up = new THREE.Vector3().crossVectors(across, SUN_DIR);
 
 function frame() {
   const position = new THREE.Vector3(...from), target = new THREE.Vector3(...to);
   const distance = position.distanceTo(target);
-  const reach = Math.max(34, distance * 0.8);
+  const reach = Math.max(12, distance * 0.8);
   const centre = target.clone().lerp(position, 0.12).setY(0);
   Object.assign(lamp.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 900 });
   lamp.shadow.camera.updateProjectionMatrix();

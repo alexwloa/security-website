@@ -1,12 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { routes, ui, people, services, otherLang } from '../data/content.js';
+import { services, servicePath } from '../data/services.js';
+import { QUALIFICATION, routes, otherLang } from '../data/site.js';
+import { people } from '../data/team.js';
+import { ui } from '../data/ui.js';
+import '../styles/team.css';
 
 const { lang } = Astro.props;
 const t = ui[lang];
 const r = routes[lang];
 ---
-<Layout lang={lang} title={t.team} altHref={routes[otherLang(lang)].team}>
+<Layout lang={lang} title={t.team} description={t.teamIntro} altHref={routes[otherLang(lang)].team}>
   <section class="page-head">
     <h1>{t.teamTitle}</h1>
     <p>{t.teamIntro}</p>
@@ -16,13 +20,13 @@ const r = routes[lang];
       <article id={p.id}>
         <div>
           <h2>{p.first} {p.last}</h2>
-          <p class="line"><strong>{p[lang].role}</strong><br />{p[lang].line}</p>
+          <p class="line"><strong>{p[lang].role}</strong><br />{p[lang].line}<br />{QUALIFICATION}</p>
           <a class="button solid" href={`${r.contact}?p=${p.id}`}>{t.contact}</a>
         </div>
         <ul class="facts">{p[lang].facts.map(f => <li>{f}</li>)}</ul>
         <ul class="links">
           {services.filter(s => p.id in s[lang].who).map(s => (
-            <li><a href={`${r.service}${s[lang].slug}/`}>{s[lang].name}</a></li>
+            <li><a href={servicePath(lang, s)}>{s[lang].name}</a></li>
           ))}
         </ul>
       </article>

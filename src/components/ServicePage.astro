@@ -1,17 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ServicePhoto from './ServicePhoto.astro';
-import { routes, ui, services, personById, otherLang } from '../data/content.js';
+import { services, servicePath } from '../data/services.js';
+import { routes, otherLang } from '../data/site.js';
+import { personById } from '../data/team.js';
+import { ui } from '../data/ui.js';
+import '../styles/services.css';
 
 const { lang, id } = Astro.props;
-const other = otherLang(lang);
 const t = ui[lang];
 const index = services.findIndex(s => s.id === id);
-const s = services[index][lang];
-const next = services[(index + 1) % services.length][lang];
+const service = services[index];
+const next = services[(index + 1) % services.length];
+const s = service[lang];
 const who = Object.entries(s.who).map(([pid, reason]) => ({ person: personById(pid), reason }));
 ---
-<Layout lang={lang} title={s.name} altHref={`${routes[other].service}${services[index][other].slug}/`}>
+<Layout lang={lang} title={s.name} description={s.text} altHref={servicePath(otherLang(lang), service)}>
   <section class="page-head">
     <h1>{s.name}</h1>
     <p>{s.text}</p>
@@ -44,8 +48,8 @@ const who = Object.entries(s.who).map(([pid, reason]) => ({ person: personById(p
     </div>
   </section>
 
-  <a class="next" href={`${routes[lang].service}${next.slug}/`}>
+  <a class="next" href={servicePath(lang, next)}>
     <span>{t.next}</span>
-    <strong>{next.name}</strong>
+    <strong>{next[lang].name}</strong>
   </a>
 </Layout>

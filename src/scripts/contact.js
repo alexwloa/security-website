@@ -1,3 +1,6 @@
+// Errors that contact.php explains to the visitor: invalid input, too many enquiries.
+const EXPLAINED = [422, 429];
+
 const form = document.querySelector('.contact form');
 const status = form.querySelector('.status');
 const button = form.querySelector('button');
@@ -22,7 +25,7 @@ form.addEventListener('submit', async event => {
       show(await response.text(), false);
       form.reset();
     } else {
-      show(response.status === 422 ? await response.text() : form.dataset.failed, true);
+      show(EXPLAINED.includes(response.status) ? await response.text() : form.dataset.failed, true);
     }
   } catch (error) {
     console.error('Contact form request failed', error);

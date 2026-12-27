@@ -1,7 +1,14 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import DirectContact from './DirectContact.astro';
 import ServicePhoto from './ServicePhoto.astro';
-import { asset, routes, ui, services, people, otherLang } from '../data/content.js';
+import heroPhoto from '../assets/hero.jpg';
+import { services, servicePath } from '../data/services.js';
+import { QUALIFICATION, routes, otherLang } from '../data/site.js';
+import { people } from '../data/team.js';
+import { ui } from '../data/ui.js';
+import '../styles/home.css';
 
 const { lang } = Astro.props;
 const t = ui[lang];
@@ -9,7 +16,7 @@ const r = routes[lang];
 ---
 <Layout lang={lang} altHref={routes[otherLang(lang)].home} home>
   <section class="hero" data-tone="clear">
-    <img src={asset('images/hero-2200.webp')} srcset={`${asset('images/hero-1000.webp')} 1000w, ${asset('images/hero-2200.webp')} 2200w`} sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" />
+    <Image src={heroPhoto} widths={[1000, 1600, 2200]} sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" quality={80} alt="" loading="eager" fetchpriority="high" />
     <div class="curtain" aria-hidden="true"></div>
     <div class="hero-copy">
       <p>{t.offer}</p>
@@ -31,7 +38,7 @@ const r = routes[lang];
         <div class="offer-text">
           <h2>{s[lang].name}</h2>
           <p>{s[lang].line}</p>
-          <a class="button" href={`${r.service}${s[lang].slug}/`} aria-label={`${t.more}: ${s[lang].name}`}>{t.more}</a>
+          <a class="button" href={servicePath(lang, s)} aria-label={`${t.more}: ${s[lang].name}`}>{t.more}</a>
         </div>
       </section>
     ))}
@@ -43,20 +50,23 @@ const r = routes[lang];
       <p data-fly="words">{t.teamIntro}</p>
     </div>
     <div class="tiles">
-      {people.map((p, i) => (
-        <a class="tile" style={`--i:${i}`} href={`${r.team}#${p.id}`}>
+      {people.map(p => (
+        <a class="tile" href={`${r.team}#${p.id}`}>
           <h3>{p.first}<br />{p.last}</h3>
           <ul>{p[lang].facts.map(f => <li>{f}</li>)}</ul>
-          <p><strong>{p[lang].role}</strong><br />{p[lang].line}</p>
+          <p><strong>{p[lang].role}</strong><br />{p[lang].line}<br />{QUALIFICATION}</p>
         </a>
       ))}
     </div>
   </section>
 
   <section class="closing">
-    <h2>{t.contactTitle}</h2>
-    <p>{t.contactIntro}</p>
-    <a class="button solid" href={r.contact}>{t.contact}</a>
+    <div>
+      <h2>{t.contactTitle}</h2>
+      <p>{t.contactIntro}</p>
+      <a class="button solid" href={r.contact}>{t.form.send}</a>
+    </div>
+    <DirectContact lang={lang} />
   </section>
 </Layout>
 

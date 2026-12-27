@@ -1,5 +1,7 @@
 # Parked ideas
 
+The files are from before 2026-12-27. Since then `content.js` is split into `site.js`, `ui.js`, `team.js` and `services.js`, `global.css` into one file per page, and the photos live in `src/assets/`.
+
 ## strips-scroll (2026-12-25)
 
 Two ideas that were good but too much for the current version. The folder holds the complete working files.
@@ -21,6 +23,6 @@ Four black strips with the names fill the screen and draw apart into the team ti
 
 Camera flight through a white 3D model city, black figures = the team. Dropped: looked generic and stuttered on the user's screen. `render/` is the offline renderer (needs `npm i -D three`, expects to sit in the project root), `flight/` holds the finished frames.
 
-## drawn-city (2026-12-25)
+## drawn-city (2026-12-25, extended 2026-12-27)
 
-Coloured model city built entirely in code. The user liked only the view from above with the route (`planning.webp`); the close-up scenes with people looked like AI slop. To render it again, run `npm i three@0.188` in this folder, then `node render/render.mjs out 1800x1200 1 64 24`.
+Coloured model city built entirely in code; one picture per service. The user preferred real photos. In this folder run `npm i three@0.188`, then `node render/render.mjs <outDir> 2000x1334 <view> 48 18 town` for each picture. Views: 0 hotel (protection), 2 street (transport), 3 opera (events), 4 bridge (support), 5 villa (discreet). Planning is `node render/render.mjs <outDir> 1800x1200 1 64 24`. `limousine.js` is the car.

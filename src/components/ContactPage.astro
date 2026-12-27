@@ -1,14 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { asset, routes, ui, people, personById, otherLang } from '../data/content.js';
+import DirectContact from './DirectContact.astro';
+import { asset, routes, otherLang } from '../data/site.js';
+import { people } from '../data/team.js';
+import { ui } from '../data/ui.js';
+import '../styles/contact.css';
 
 const { lang } = Astro.props;
 const t = ui[lang];
 const f = t.form;
-// The flyer names Calum as the contact for the whole team.
-const lead = personById('calum');
 ---
-<Layout lang={lang} title={t.contact} altHref={routes[otherLang(lang)].contact}>
+<Layout lang={lang} title={t.contact} description={t.contactIntro} altHref={routes[otherLang(lang)].contact}>
   <section class="page-head">
     <h1>{t.contactTitle}</h1>
     <p>{t.contactIntro}</p>
@@ -34,8 +36,7 @@ const lead = personById('calum');
     </form>
     <aside>
       <h2>{f.direct}</h2>
-      <p>{lead.first} {lead.last}<br />{lead[lang].role}</p>
-      <p><a href={`tel:${lead.phone.replaceAll(' ', '')}`}>{lead.phone}</a><br /><a href={`mailto:${lead.email}`}>{lead.email}</a></p>
+      <DirectContact lang={lang} />
     </aside>
   </section>
 </Layout>

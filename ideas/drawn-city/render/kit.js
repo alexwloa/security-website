@@ -15,10 +15,13 @@ const DETAIL = {
   plain: '',
   wall: 'diffuseColor.rgb *= .93 + .12 * fbm(vec2(vW.x + vW.z, vW.y * .5) * .6);',
   roof: 'float row = fract(vW.y * 3.4); diffuseColor.rgb *= (.74 + .36 * fbm(vW.xz * 1.7)) * mix(.68, 1.06, smoothstep(0., .4, row)) * (.9 + .2 * h2(floor(vec2((vW.x + vW.z) * 3., vW.y * 3.4))));',
-  asphalt: 'diffuseColor.rgb *= .8 + .26 * fbm(vW.xz * .23) + .14 * n2(vW.xz * 9.);',
+  asphalt: 'diffuseColor.rgb *= .8 + .26 * fbm(vW.xz * .23) + .1 * n2(vW.xz * 9.) + .16 * (h2(floor(vW.xz * 38.)) - .4) * smoothstep(60., 12., distance(cameraPosition, vW)); float crack = abs(n2(vW.xz * .9) - .5 + .06 * n2(vW.xz * 7.)); diffuseColor.rgb *= 1. - .3 * (1. - smoothstep(.0, .008, crack)) * step(.62, n2(vW.xz * .12 + 4.));',
   paving: 'vec2 g = abs(fract(vW.xz / 1.2) - .5); diffuseColor.rgb *= (.86 + .2 * h2(floor(vW.xz / 1.2))) * (.92 + .14 * fbm(vW.xz * .3)) * (max(g.x, g.y) > .475 ? .74 : 1.);',
   grass: 'diffuseColor.rgb *= .62 + .5 * fbm(vW.xz * .5) + .26 * n2(vW.xz * 7.);',
   leaf: 'diffuseColor.rgb *= .55 + .75 * n2(vW.xz * 3.1 + vW.y * 2.7) * n2(vW.zx * 6.3 - vW.y * 4.) * 1.7;',
+  foliage: 'diffuseColor.rgb *= .62 + .75 * h2(floor(vW.xz * 6.) + floor(vW.y * 6.)); diffuseColor.r *= .9 + .35 * n2(vW.xz * .35);',
+  lawn: 'diffuseColor.rgb *= (.8 + .2 * step(.5, fract(vW.x / 2.4))) * (.72 + .4 * fbm(vW.xz * .8) + .2 * n2(vW.xz * 11.));',
+  gravel: 'diffuseColor.rgb *= .72 + .3 * h2(floor(vW.xz * 16.)) + .16 * fbm(vW.xz * .7);',
   water: 'diffuseColor.rgb *= .85 + .3 * fbm(vW.xz * vec2(.5, .14)) + .1 * n2(vW.xz * vec2(3., 1.2));',
   person: 'if (vPart > 2.5) diffuseColor.rgb = vec3(.022, .024, .03); else if (vPart > 1.5) diffuseColor.rgb = vec3(.05, .032, .02) * (.6 + 1.6 * h2(floor(vW.xz / 1.4))); else if (vPart > .5) diffuseColor.rgb = vec3(.62, .4, .29);',
 };
@@ -98,4 +101,36 @@ export function carParts(car) {
   const keys = [new THREE.Material(), new THREE.Material(), new THREE.Material()], sample = car(...keys);
   sample.updateMatrixWorld(true);
   return keys.map(k => mergeGeometries(sample.children.filter(c => c.material === k).map(c => { const g = c.geometry.clone().applyMatrix4(c.matrixWorld); return g.index ? g.toNonIndexed() : g; })));
+}
+
+export function foliage(count = 3800, box = false) {
+  const p = new Float32Array(count * 18), n = new Float32Array(count * 18), a = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3(), out = new THREE.Vector3();
+  const blobs = Array.from({ length: 13 }, (_, i) => { const w = i * 2.4, r = 0.6 * Math.sqrt((i + 0.2) / 13); return [Math.cos(w) * r, 0.55 + (0.36 - r * r) * rnd(0.7, 1.2), Math.sin(w) * r, rnd(0.27, 0.4)]; });
+  for (let i = 0; i < count; i++) {
+    out.set(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).normalize();
+    if (box) { const m = Math.max(Math.abs(out.x), Math.abs(out.y), Math.abs(out.z)); a.copy(out).multiplyScalar(0.5 / m * rnd(0.93, 1.03)); a.y += 0.5; }
+    else { const b = blobs[i % 13]; a.copy(out).multiplyScalar(b[3] * rnd(0.72, 1.06)).add(new THREE.Vector3(b[0], b[1], b[2])); }
+    const s = box ? 0.028 : rnd(0.035, 0.06);
+    u.set(rnd(-1, 1), rnd(-0.5, 0.5), rnd(-1, 1)).normalize().multiplyScalar(s); v.set(rnd(-1, 1), rnd(-0.5, 0.5), rnd(-1, 1)).cross(u).normalize().multiplyScalar(s * 0.7);
+    const c = [[-1, 0], [0, -1], [1, 0], [-1, 0], [1, 0], [0, 1]];
+    const nx = out.x + rnd(-0.35, 0.35), ny = out.y + 0.35 + rnd(-0.35, 0.35), nz = out.z + rnd(-0.35, 0.35), l = Math.hypot(nx, ny, nz) || 1;
+    c.forEach(([f, g], k) => { const o = i * 18 + k * 3; p[o] = a.x + u.x * f + v.x * g; p[o + 1] = a.y + u.y * f + v.y * g; p[o + 2] = a.z + u.z * f + v.z * g; n[o] = nx / l; n[o + 1] = ny / l; n[o + 2] = nz / l; });
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); return g;
+}
+export function leaves() {
+  const m = material('foliage', { side: THREE.DoubleSide, roughness: 0.8 }), base = m.onBeforeCompile;
+  // Both sides of a leaf use the normal of the crown, otherwise the tree looks like confetti.
+  m.onBeforeCompile = s => { base(s); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); };
+  return m;
+}
+
+export function water(colour, scale) {
+  const m = material('water', { roughness: 0.06, metalness: 0 }), base = m.onBeforeCompile;
+  m.onBeforeCompile = s => { base(s); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', `
+    vec2 q = vW.xz * ${scale.toFixed(2)}; float e = .12; float h0 = fbm(q * vec2(1.6, .8)) + .5 * fbm(q * 3.7 + 9.);
+    float hx = fbm((q + vec2(e, 0.)) * vec2(1.6, .8)) + .5 * fbm((q + vec2(e, 0.)) * 3.7 + 9.), hz = fbm((q + vec2(0., e)) * vec2(1.6, .8)) + .5 * fbm((q + vec2(0., e)) * 3.7 + 9.);
+    normal = normalize((viewMatrix * vec4(normalize(vec3((h0 - hx) * .5, 1., (h0 - hz) * .5)), 0.)).xyz);`); };
+  m.customProgramCacheKey = () => 'water' + scale;
+  return m;
 }

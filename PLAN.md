@@ -11,11 +11,12 @@ Open idea: "Plan your assignment". Visitors pick occasion, number of people and 
 **Speed**
 - [ ] Lighthouse on phone and desktop for every page type
 - [ ] No stutter while scrolling, also on a weak laptop and an older phone
-- [ ] Image sizes, fonts, caching headers on the web host
+- [x] Image sizes
+- [ ] Caching headers work on the web host (`.htaccess`)
 
 **Search engines**
 - [ ] Remove `noindex` at launch
-- [ ] Own title and description per page
+- [x] Own title and description per page
 - [ ] Canonical and language links with the final domain, sitemap, robots.txt
 - [ ] Preview image for WhatsApp and LinkedIn, structured data
 
@@ -27,9 +28,9 @@ Open idea: "Plan your assignment". Visitors pick occasion, number of people and 
 **Function and law**
 - [ ] Contact form on the real web host, mail does not land in spam
 - [ ] Legal notice and privacy filled in and checked by a professional
-- [ ] All links, both languages, own 404 page
-- [ ] Dependency warnings (`npm audit`)
+- [x] All links, both languages, own 404 page (`npm test`)
+- [ ] Dependency warnings (`npm audit`), needs Node 22.23.4 or newer for the current Astro
 
 ## 3. Launch
 - [ ] Domain and web host with PHP and HTTPS
-- [ ] Upload `dist/`, fill in `contact-config.php`
+- [ ] Copy `contact-config.example.php` to `contact-config.php`, fill in the addresses, upload `dist/` including the hidden `.htaccess`

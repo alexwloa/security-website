@@ -1,10 +1,14 @@
 ---
 import '@fontsource-variable/host-grotesk';
-import '../styles/global.css';
-import { asset, BRAND, routes, ui, otherLang } from '../data/content.js';
+import '../styles/base.css';
+import { asset, BRAND, routes, otherLang } from '../data/site.js';
+import { ui } from '../data/ui.js';
 
 const { lang, title, altHref, home = false } = Astro.props;
 const t = ui[lang];
+const { description = t.description } = Astro.props;
+// Only our own files may load or run. The dev server needs inline code, so this applies to the build.
+const policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'";
 const r = routes[lang];
 const other = otherLang(lang);
 ---
@@ -12,19 +16,14 @@ const other = otherLang(lang);
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={policy} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="description" content={t.description} />
+    <meta name="description" content={description} />
     <title>{title ? `${title} – ${BRAND}` : `${BRAND} – ${t.title}`}</title>
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     <link rel="alternate" hreflang={other} href={altHref} />
-    {home && (
-      <script is:inline>
-        // Hides the headline before first paint; released after 3s in case the main script never runs.
-        document.documentElement.classList.add('intro');
-        setTimeout(() => document.documentElement.classList.remove('intro'), 3000);
-      </script>
-    )}
+    {home && <script is:inline src={asset('intro.js')}></script>}
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>

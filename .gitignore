@@ -4,4 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
+# Holds the real addresses; only the example belongs in git.
+public/contact-config.php
 .DS_Store

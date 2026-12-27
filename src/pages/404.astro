@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { routes } from '../data/site.js';
+import { ui } from '../data/ui.js';
+
+// The server shows this one page for both languages.
+const parts = [{ lang: 'en', Heading: 'h1' }, { lang: 'de', Heading: 'h2' }];
+---
+<Layout lang="en" title={ui.en.notFound.title} altHref={routes.de.home}>
+  {parts.map(({ lang, Heading }) => (
+    <section class="page-head" lang={lang}>
+      <Heading>{ui[lang].notFound.title}</Heading>
+      <p>{ui[lang].notFound.text}</p>
+      <p><a class="button" href={routes[lang].home}>{ui[lang].notFound.back}</a></p>
+    </section>
+  ))}
+</Layout>

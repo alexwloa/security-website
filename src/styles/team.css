@@ -1,0 +1,17 @@
+.profiles { padding: 0 var(--edge) 90px; }
+.profiles article { display: grid; grid-template-columns: 1.4fr 1.2fr .9fr; gap: 30px 50px; align-items: start; padding: 40px 0; border-top: 1px solid var(--line); }
+.profiles h2 { font-size: clamp(1.9rem, 2.9vw, 3.2rem); }
+.profiles .line { margin: 14px 0 26px; font-size: 1.15rem; color: var(--mute); }
+.profiles li { padding-bottom: 12px; line-height: 1.4; }
+.links a { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.links a:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 1099px) {
+  .profiles article { grid-template-columns: 1fr 1fr; }
+  .profiles .links { grid-column: 2; }
+}
+
+@media (max-width: 759px) {
+  .profiles article { grid-template-columns: 1fr; gap: 22px; }
+  .profiles .facts, .profiles .links { grid-column: 1; }
+}

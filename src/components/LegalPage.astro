@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { routes, ui, otherLang } from '../data/content.js';
 import * as legal from '../data/legal.js';
+import { routes, otherLang } from '../data/site.js';
+import { ui } from '../data/ui.js';
+import '../styles/legal.css';
 
 const { lang, page } = Astro.props;
 const parts = text => text.split(/(\[[^\]]+\])/).filter(Boolean);

@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve, sep } from 'node:path';
 
-const [out, size, range, sky = 72, sun = 20, centred] = process.argv.slice(2);
+const [out, size, range, sky = 72, sun = 20, scene = 'scene'] = process.argv.slice(2);
 if (!range) throw new Error('Usage: node render/render.mjs <outDir> <width>x<height> <times> [sky] [sun]');
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const root = resolve(import.meta.dirname, '..');
@@ -36,6 +36,6 @@ const server = createServer(async (req, res) => {
 });
 let chrome;
 server.listen(0, '127.0.0.1', () => {
-  const url = `http://127.0.0.1:${server.address().port}/render/index.html?size=${size}&t=${times.join(',')}&sky=${sky}&sun=${sun}${centred ? '&centred' : ''}`;
+  const url = `http://127.0.0.1:${server.address().port}/render/index.html?size=${size}&t=${times.join(',')}&sky=${sky}&sun=${sun}&scene=${scene}`;
   chrome = spawn(CHROME, ['--headless=new', `--user-data-dir=${mkdtempSync(join(tmpdir(), 'render-'))}`, '--no-first-run', '--force_high_performance_gpu', '--disable-background-timer-throttling', url], { stdio: 'ignore' });
 });

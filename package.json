@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "node scripts/check-site.mjs",
+    "test": "npm run build && npm run check && node --test tests/contact.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/host-grotesk": "^6.0.0",
